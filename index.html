@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calcolatore RAL - CCNL Diaconia Valdese</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="calcolatore-container">
+      <h1>Calcolatore Stipendio CCNL Diaconia Valdese</h1>
+
+      <div class="input-group">
+        <label for="livello">Livello di inquadramento:</label>
+        <select id="livello" onchange="mostraMansioni()">
+          <option value="">Caricamento livelli in corso...</option>
+        </select>
+        <div id="descrizione-mansioni" class="info-mansioni"></div>
+      </div>
+
+      <div class="input-group">
+        <label for="ore">Ore lavorative settimanali:</label>
+        <input
+          type="number"
+          id="ore"
+          placeholder="es. 38"
+          min="1"
+          max="38"
+          step="0.5"
+        />
+      </div>
+
+      <button onclick="eseguiCalcolo()">Calcola RAL</button>
+
+      <div id="risultato">Compila i campi per visualizzare la tua RAL.</div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
