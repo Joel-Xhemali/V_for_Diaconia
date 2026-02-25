@@ -128,17 +128,31 @@ function eseguiCalcolo() {
     if (isNaN(oreInserite) || oreInserite <= 0) {
       inputOre.classList.add("errore-input");
     }
+
+    // TRACCIAMENTO DELL'ERRORE
+    if (typeof gtag === "function") {
+      gtag("event", "errore_compilazione", {
+        dati_mancanti: "input_vuoti_o_non_validi",
+      });
+    }
     return;
   }
 
-  // 2. Validazione del tetto massimo contrattuale (Controllo specifico sulle ore)
+  // 2. Validazione del tetto massimo contrattuale
   if (oreInserite > limiteOreFullTime) {
     divRisultato.innerText =
-      "L'orario ordinario massimo previsto dal CCNL è di " +
+      "Errore: L'orario ordinario massimo previsto dal CCNL è di " +
       limiteOreFullTime +
       " ore. Le ore eccedenti sono straordinari e non rientrano nella RAL base.";
     divRisultato.classList.add("errore-testo");
-    inputOre.classList.add("errore-input"); // Fa diventare rosso il riquadro delle ore
+    inputOre.classList.add("errore-input");
+
+    // TRACCIAMENTO DELL'ERRORE
+    if (typeof gtag === "function") {
+      gtag("event", "errore_compilazione", {
+        tipo_errore: "superamento_limite_ore",
+      });
+    }
     return;
   }
 
@@ -200,6 +214,15 @@ function eseguiCalcolo() {
     "<div style='font-size: 11px; color: #718096; margin-top: 10px; font-weight: normal;'>" +
     "* Il netto è una stima indicativa calcolata per un lavoratore senza familiari a carico, applicando scaglioni IRPEF base. " +
     "Non sostituisce una reale simulazione in busta paga.</div>";
+
+  // INVIO DATI A GOOGLE ANALYTICS (Solo a calcolo avvenuto con successo)
+  // Il controllo if verifica che il sistema di tracciamento non sia bloccato (es. da AdBlocker)
+  if (typeof gtag === "function") {
+    gtag("event", "calcolo_completato", {
+      livello_selezionato: livelloScelto,
+      ore_inserite: oreInserite,
+    });
+  }
 }
 
 // MOTORE MATEMATICO PURO: Calcola lo stipendio netto.
