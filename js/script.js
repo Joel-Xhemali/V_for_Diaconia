@@ -1,18 +1,17 @@
 (function () {
   let cartellaBase = "assets";
-  let nomeFile = "dati.json";
-  let percorsoFile = cartellaBase + "/" + nomeFile;
-
   let datiContrattoInMemoria = null;
 
   window.addEventListener("DOMContentLoaded", function () {
     impostaEventi();
-    caricaDatiContratto();
+    // Al primo avvio carichiamo il file di default
+    caricaDatiContratto("dati_diaconia.json");
   });
 
   function impostaEventi() {
     let menuLivello = document.getElementById("livello");
     let bottoneCalcola = document.getElementById("btn-calcola");
+    let toggleCcnl = document.getElementById("toggle-ccnl");
 
     if (menuLivello !== null) {
       menuLivello.addEventListener("change", function () {
@@ -25,9 +24,54 @@
         eseguiCalcolo();
       });
     }
+
+    if (toggleCcnl !== null) {
+      toggleCcnl.addEventListener("change", function () {
+        gestisciCambioCcnl(this.checked);
+      });
+    }
   }
 
-  function caricaDatiContratto() {
+  function gestisciCambioCcnl(isNuovoCcnl) {
+    let nomeFile = "";
+    let labelValdese = document.getElementById("label-valdese");
+    let labelCoopSoc = document.getElementById("label-coop-soc");
+    let divRisultato = document.getElementById("risultato");
+    let divDescrizione = document.getElementById("descrizione-mansioni");
+    let menuLivello = document.getElementById("livello");
+    let titoloCalcolatore = document.querySelector("h1");
+
+    // Azzera l'interfaccia per evitare dati incoerenti
+    divRisultato.innerText = "Compila i campi per visualizzare la tua RAL.";
+    divRisultato.classList.remove("errore-testo");
+    divDescrizione.innerText = "";
+    menuLivello.innerHTML =
+      '<option value="">Caricamento livelli in corso...</option>';
+
+    // Logica decisionale base
+    if (isNuovoCcnl === true) {
+      nomeFile = "dati_coop_soc.json";
+      labelValdese.classList.remove("attivo");
+      labelCoopSoc.classList.add("attivo");
+      titoloCalcolatore.innerText =
+        "Calcolatore Stipendio CCNL Cooperativa Sociale";
+    } else {
+      nomeFile = "dati_diaconia.json";
+      labelCoopSoc.classList.remove("attivo");
+      labelValdese.classList.add("attivo");
+      titoloCalcolatore.innerText =
+        "Calcolatore Stipendio CCNL Diaconia Valdese";
+    }
+
+    caricaDatiContratto(nomeFile);
+  }
+
+  function caricaDatiContratto(nomeFile) {
+    console.log("File richiesto dal sistema: " + cartellaBase + "/" + nomeFile);
+
+    // Concatenazione rigorosa con /
+    let percorsoFile = cartellaBase + "/" + nomeFile;
+
     fetch(percorsoFile)
       .then(function (risposta) {
         if (!risposta.ok) {
@@ -38,9 +82,22 @@
       .then(function (dati) {
         datiContrattoInMemoria = dati;
         popolaMenuLivelli(dati);
+
+        // AGGIORNAMENTO DINAMICO DELL'INTERFACCIA
+        let inputOre = document.getElementById("ore");
+        let oreFullTime = dati.parametri_calcolo.ore_settimanali_full_time;
+
+        // Adatta il placeholder e il limite massimo in base al CCNL caricato
+        inputOre.placeholder = "es. " + oreFullTime;
+        inputOre.max = oreFullTime;
+
+        // Pulisce l'input se l'utente cambia CCNL a metà compilazione per evitare dati spuri
+        inputOre.value = "";
       })
       .catch(function (errore) {
-        mostraErroreCritico("Impossibile caricare i dati. Riprova più tardi.");
+        mostraErroreCritico(
+          "Impossibile caricare i dati del contratto. Verifica che il file esista.",
+        );
         console.log("Dettaglio errore: " + errore);
       });
   }
