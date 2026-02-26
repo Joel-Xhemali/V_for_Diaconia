@@ -43,7 +43,7 @@
 
       <div class="input-group">
         <label for="livello">Livello di inquadramento:</label>
-        <select id="livello" onchange="mostraMansioni()">
+        <select id="livello">
           <option value="">Caricamento livelli in corso...</option>
         </select>
         <div id="descrizione-mansioni" class="info-mansioni"></div>
@@ -61,7 +61,7 @@
         />
       </div>
 
-      <button onclick="eseguiCalcolo()">Calcola RAL</button>
+      <button id="btn-calcola">Calcola RAL</button>
 
       <div id="risultato">Compila i campi per visualizzare la tua RAL.</div>
     </div>

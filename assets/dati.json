@@ -12,23 +12,41 @@
   "parametri_fiscali": {
     "aliquota_inps": 0.0919,
     "addizionali_medie": 0.02,
-    "scaglioni_irpef": {
-      "soglia1": 28000,
-      "aliquota1": 0.23,
-      "soglia2": 50000,
-      "aliquota2": 0.35,
-      "aliquota3": 0.43
-    },
-    "detrazioni_base": {
-      "soglia1": 15000,
-      "valore1": 1955,
-      "soglia2": 28000,
-      "valore2_fisso": 1910,
-      "valore2_coeff": 1190,
-      "divisore2": 13000,
-      "soglia3": 50000,
-      "divisore3": 22000
-    }
+    "scaglioni_irpef": [
+      { "limite_inf": 0, "limite_sup": 28000, "aliquota": 0.23 },
+      { "limite_inf": 28000, "limite_sup": 50000, "aliquota": 0.35 },
+      { "limite_inf": 50000, "limite_sup": null, "aliquota": 0.43 }
+    ],
+    "detrazioni_lavoro_dipendente": [
+      {
+        "limite_inf": 0,
+        "limite_sup": 15000,
+        "tipo_formula": "fissa",
+        "valore_base": 1955
+      },
+      {
+        "limite_inf": 15000,
+        "limite_sup": 28000,
+        "tipo_formula": "lineare",
+        "valore_base": 1910,
+        "coefficiente": 1190,
+        "divisore": 13000
+      },
+      {
+        "limite_inf": 28000,
+        "limite_sup": 50000,
+        "tipo_formula": "lineare",
+        "valore_base": 0,
+        "coefficiente": 1910,
+        "divisore": 22000
+      },
+      {
+        "limite_inf": 50000,
+        "limite_sup": null,
+        "tipo_formula": "fissa",
+        "valore_base": 0
+      }
+    ]
   },
   "mansioni_per_categoria": {
     "A": [
