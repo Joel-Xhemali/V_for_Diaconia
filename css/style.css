@@ -193,7 +193,7 @@ button:hover {
 
 /* Stato attivo/spento */
 input:checked + .slider {
-  background-color: #4a5568; /* Colore per il secondo CCNL */
+  background-color: #047700; /* Colore per il secondo CCNL */
 }
 
 input:checked + .slider:before {
