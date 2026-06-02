@@ -4,7 +4,6 @@
 
   window.addEventListener("DOMContentLoaded", function () {
     impostaEventi();
-    // Al primo avvio carichiamo il file di default
     caricaDatiContratto("dati_diaconia.json");
   });
 
@@ -41,26 +40,21 @@
     let menuLivello = document.getElementById("livello");
     let titoloCalcolatore = document.querySelector("h1");
 
-    // Azzera l'interfaccia per evitare dati incoerenti
     divRisultato.innerText = "Compila i campi per visualizzare la tua RAL.";
     divRisultato.classList.remove("errore-testo");
     divDescrizione.innerText = "";
-    menuLivello.innerHTML =
-      '<option value="">Caricamento livelli in corso...</option>';
+    menuLivello.innerHTML = '<option value="">Caricamento livelli in corso...</option>';
 
-    // Logica decisionale base
     if (isNuovoCcnl === true) {
       nomeFile = "dati_coop_soc.json";
-      labelValdese.classList.remove("attivo");
-      labelCoopSoc.classList.add("attivo");
-      titoloCalcolatore.innerText =
-        "Calcolatore Stipendio CCNL Cooperativa Sociale";
+      if(labelValdese) labelValdese.classList.remove("attivo");
+      if(labelCoopSoc) labelCoopSoc.classList.add("attivo");
+      if(titoloCalcolatore) titoloCalcolatore.innerText = "Calcolatore Stipendio CCNL Cooperativa Sociale";
     } else {
       nomeFile = "dati_diaconia.json";
-      labelCoopSoc.classList.remove("attivo");
-      labelValdese.classList.add("attivo");
-      titoloCalcolatore.innerText =
-        "Calcolatore Stipendio CCNL Diaconia Valdese";
+      if(labelCoopSoc) labelCoopSoc.classList.remove("attivo");
+      if(labelValdese) labelValdese.classList.add("attivo");
+      if(titoloCalcolatore) titoloCalcolatore.innerText = "Calcolatore Stipendio CCNL Diaconia Valdese";
     }
 
     caricaDatiContratto(nomeFile);
@@ -68,8 +62,6 @@
 
   function caricaDatiContratto(nomeFile) {
     console.log("File richiesto dal sistema: " + cartellaBase + "/" + nomeFile);
-
-    // Concatenazione rigorosa con /
     let percorsoFile = cartellaBase + "/" + nomeFile;
 
     fetch(percorsoFile)
@@ -83,31 +75,24 @@
         datiContrattoInMemoria = dati;
         popolaMenuLivelli(dati);
 
-        // AGGIORNAMENTO DINAMICO DELL'INTERFACCIA
         let inputOre = document.getElementById("ore");
         let oreFullTime = dati.parametri_calcolo.ore_settimanali_full_time;
 
-        // Adatta il placeholder e il limite massimo in base al CCNL caricato
         inputOre.placeholder = "es. " + oreFullTime;
         inputOre.max = oreFullTime;
-
-        // Pulisce l'input se l'utente cambia CCNL a metà compilazione per evitare dati spuri
         inputOre.value = "";
       })
       .catch(function (errore) {
-        mostraErroreCritico(
-          "Impossibile caricare i dati del contratto. Verifica che il file esista.",
-        );
+        mostraErroreCritico("Impossibile caricare i dati del contratto. Verifica che il file esista.");
         console.log("Dettaglio errore: " + errore);
       });
   }
 
   function popolaMenuLivelli(dati) {
     let menuLivello = document.getElementById("livello");
-    menuLivello.innerHTML =
-      '<option value="">-- Seleziona un livello --</option>';
+    menuLivello.innerHTML = '<option value="">-- Seleziona un livello --</option>';
 
-    let listaLivelli = Object.keys(dati.retribuzioni_mensili_lorde);
+    let listaLivelli = Object.keys(dati.livelli);
     let categoriaAttuale = "";
     let gruppoCorrente = null;
 
@@ -150,22 +135,29 @@
       return;
     }
 
-    let categoria = livelloScelto.charAt(0);
-    let arrayMansioni =
-      datiContrattoInMemoria.mansioni_per_categoria[categoria];
-    let testoFinale = "Mansioni: ";
+    let arrayMansioni = datiContrattoInMemoria.livelli[livelloScelto].mansioni;
 
-    if (arrayMansioni !== undefined) {
-      for (let j = 0; j < arrayMansioni.length; j++) {
-        testoFinale = testoFinale + arrayMansioni[j];
-        if (j < arrayMansioni.length - 1) {
-          testoFinale = testoFinale + ", ";
-        }
-      }
-      divDescrizione.innerText = testoFinale;
+    if (arrayMansioni && arrayMansioni.length > 0) {
+      divDescrizione.innerText = "Mansioni: " + arrayMansioni.join(", ");
     } else {
-      divDescrizione.innerText = "";
+      divDescrizione.innerText = "Nessuna mansione specifica definita per questo livello.";
     }
+  }
+
+  function ottieniConfigurazioneAttuale(cronologia, dataRiferimento) {
+    // Clona l'array e ordina le date in modo decrescente (dalla più recente alla più vecchia)
+    let cronologiaOrdinata = [...cronologia].sort(function(a, b) {
+      return new Date(b.valido_da) - new Date(a.valido_da);
+    });
+    
+    // Trova la prima milestone che sia uguale o precedente alla data attuale
+    for (let i = 0; i < cronologiaOrdinata.length; i++) {
+      let milestone = cronologiaOrdinata[i];
+      if (dataRiferimento >= new Date(milestone.valido_da)) {
+        return milestone;
+      }
+    }
+    return null;
   }
 
   function eseguiCalcolo() {
@@ -178,25 +170,21 @@
     inputLivello.classList.remove("errore-input");
 
     if (datiContrattoInMemoria === null) {
-      divRisultato.innerText =
-        "Attendi il caricamento dei dati prima di calcolare.";
+      divRisultato.innerText = "Attendi il caricamento dei dati prima di calcolare.";
       divRisultato.classList.add("errore-testo");
       return;
     }
 
     let livelloScelto = inputLivello.value;
     let oreInserite = parseFloat(inputOre.value);
-    let limiteOreFullTime =
-      datiContrattoInMemoria.parametri_calcolo.ore_settimanali_full_time;
+    let limiteOreFullTime = datiContrattoInMemoria.parametri_calcolo.ore_settimanali_full_time;
 
     if (livelloScelto === "" || isNaN(oreInserite) || oreInserite <= 0) {
-      divRisultato.innerText =
-        "Seleziona un livello dal menu e inserisci le ore valide.";
+      divRisultato.innerText = "Seleziona un livello dal menu e inserisci le ore valide.";
       divRisultato.classList.add("errore-testo");
 
       if (livelloScelto === "") inputLivello.classList.add("errore-input");
-      if (isNaN(oreInserite) || oreInserite <= 0)
-        inputOre.classList.add("errore-input");
+      if (isNaN(oreInserite) || oreInserite <= 0) inputOre.classList.add("errore-input");
 
       if (typeof gtag === "function") {
         gtag("event", "errore_compilazione", {
@@ -207,10 +195,8 @@
     }
 
     if (oreInserite > limiteOreFullTime) {
-      divRisultato.innerText =
-        "Errore: L'orario ordinario massimo previsto dal CCNL è di " +
-        limiteOreFullTime +
-        " ore. Le ore eccedenti sono straordinari e non rientrano nella RAL base.";
+      divRisultato.innerText = "Errore: L'orario ordinario massimo previsto dal CCNL è di " +
+        limiteOreFullTime + " ore. Le ore eccedenti sono straordinari e non rientrano nella RAL base.";
       divRisultato.classList.add("errore-testo");
       inputOre.classList.add("errore-input");
 
@@ -222,54 +208,37 @@
       return;
     }
 
-    let tariffeLivello =
-      datiContrattoInMemoria.retribuzioni_mensili_lorde[livelloScelto];
+    let datiLivello = datiContrattoInMemoria.livelli[livelloScelto];
     let dataOggi = new Date();
-    let dataScatto1 = new Date(
-      datiContrattoInMemoria.parametri_calcolo.scatti_temporali.scatto1,
-    );
-    let dataScatto2 = new Date(
-      datiContrattoInMemoria.parametri_calcolo.scatti_temporali.scatto2,
-    );
-    let dataScatto3 = new Date(
-      datiContrattoInMemoria.parametri_calcolo.scatti_temporali.scatto3,
-    );
+    
+    let configurazioneValida = ottieniConfigurazioneAttuale(datiLivello.cronologia_retributiva, dataOggi);
 
-    let tabellareMensile = 0;
-
-    if (dataOggi >= dataScatto3) {
-      tabellareMensile = tariffeLivello.scatto3;
-    } else if (dataOggi >= dataScatto2) {
-      tabellareMensile = tariffeLivello.scatto2;
-    } else if (dataOggi >= dataScatto1) {
-      tabellareMensile = tariffeLivello.scatto1;
-    } else {
-      divRisultato.innerText = "Data non valida o contratto non ancora attivo.";
+    if (configurazioneValida === null) {
+      divRisultato.innerText = "Data non valida o contratto non ancora attivo per il periodo di calcolo.";
       divRisultato.classList.add("errore-testo");
       return;
     }
 
-    let oreFullTime =
-      datiContrattoInMemoria.parametri_calcolo.ore_settimanali_full_time;
-    let mensilita = datiContrattoInMemoria.parametri_calcolo.mensilita_annue;
+    // Somma tutte le voci retributive, ignorando come si chiamano
+    let baseMensileLorda = 0;
+    for (let chiave in configurazioneValida.componenti_stipendio) {
+      baseMensileLorda += configurazioneValida.componenti_stipendio[chiave];
+    }
 
-    let stipendioMensileLordo = (tabellareMensile / oreFullTime) * oreInserite;
+    let oreFullTime = datiContrattoInMemoria.parametri_calcolo.ore_settimanali_full_time;
+    let mensilita = configurazioneValida.mensilita_annue;
+
+    let stipendioMensileLordo = (baseMensileLorda / oreFullTime) * oreInserite;
     let ralFinale = stipendioMensileLordo * mensilita;
 
     let parametriFisco = datiContrattoInMemoria.parametri_fiscali;
-    let nettoMensileStimato = calcolaStipendioNetto(
-      ralFinale,
-      parametriFisco,
-      mensilita,
-    );
+    let nettoMensileStimato = calcolaStipendioNetto(ralFinale, parametriFisco, mensilita);
 
     divRisultato.innerHTML =
-      "RAL Stimata: <strong>€ " +
-      ralFinale.toFixed(2) +
-      "</strong><br>" +
-      "Netto Mensile Stimato: <strong>€ " +
-      nettoMensileStimato.toFixed(2) +
-      "</strong>" +
+      "RAL Stimata: <strong>€ " + ralFinale.toFixed(2) + "</strong><br>" +
+      "Lordo Mensile (Base): <strong>€ " + stipendioMensileLordo.toFixed(2) + "</strong><br>" +
+      "Mensilità: <strong>" + mensilita + "</strong><br>" +
+      "Netto Mensile Stimato: <strong>€ " + nettoMensileStimato.toFixed(2) + "</strong>" +
       "<div style='font-size: 11px; color: #718096; margin-top: 10px; font-weight: normal;'>" +
       "* Il netto è una stima indicativa calcolata per un lavoratore senza familiari a carico, applicando scaglioni IRPEF base. " +
       "Non sostituisce una reale simulazione in busta paga.</div>";
@@ -312,10 +281,7 @@
       if (imponibile > scaglione.limite_inf) {
         let importoTassabile = 0;
 
-        if (
-          scaglione.limite_sup === null ||
-          imponibile <= scaglione.limite_sup
-        ) {
+        if (scaglione.limite_sup === null || imponibile <= scaglione.limite_sup) {
           importoTassabile = imponibile - scaglione.limite_inf;
         } else {
           importoTassabile = scaglione.limite_sup - scaglione.limite_inf;
@@ -334,19 +300,15 @@
     for (let i = 0; i < arrayDetrazioni.length; i++) {
       let fascia = arrayDetrazioni[i];
       let oltreLimiteInferiore = ral > fascia.limite_inf;
-      let entroLimiteSuperiore =
-        fascia.limite_sup === null || ral <= fascia.limite_sup;
+      let entroLimiteSuperiore = fascia.limite_sup === null || ral <= fascia.limite_sup;
 
-      // Appena troviamo la fascia di reddito in cui ricade la RAL, applichiamo la formula
       if (oltreLimiteInferiore && entroLimiteSuperiore) {
         if (fascia.tipo_formula === "fissa") {
           totaleDetrazione = fascia.valore_base;
         } else if (fascia.tipo_formula === "lineare") {
           let rapporto = (fascia.limite_sup - ral) / fascia.divisore;
-          totaleDetrazione =
-            fascia.valore_base + fascia.coefficiente * rapporto;
+          totaleDetrazione = fascia.valore_base + fascia.coefficiente * rapporto;
         }
-        // Trovata la fascia, fermiamo il ciclo
         break;
       }
     }

@@ -1,13 +1,7 @@
 {
   "parametri_calcolo": {
     "ore_settimanali_full_time": 38,
-    "mensilita_annue": 13,
-    "divisore_orario": 164,
-    "scatti_temporali": {
-      "scatto1": "2024-02-01",
-      "scatto2": "2024-12-01",
-      "scatto3": "2025-09-01"
-    }
+    "divisore_orario": 164
   },
   "parametri_fiscali": {
     "aliquota_inps": 0.0919,
@@ -18,57 +12,201 @@
       { "limite_inf": 50000, "limite_sup": null, "aliquota": 0.43 }
     ],
     "detrazioni_lavoro_dipendente": [
-      {
-        "limite_inf": 0,
-        "limite_sup": 15000,
-        "tipo_formula": "fissa",
-        "valore_base": 1955
-      },
-      {
-        "limite_inf": 15000,
-        "limite_sup": 28000,
-        "tipo_formula": "lineare",
-        "valore_base": 1910,
-        "coefficiente": 1190,
-        "divisore": 13000
-      },
-      {
-        "limite_inf": 28000,
-        "limite_sup": 50000,
-        "tipo_formula": "lineare",
-        "valore_base": 0,
-        "coefficiente": 1910,
-        "divisore": 22000
-      },
-      {
-        "limite_inf": 50000,
-        "limite_sup": null,
-        "tipo_formula": "fissa",
-        "valore_base": 0
-      }
+      { "limite_inf": 0, "limite_sup": 15000, "tipo_formula": "fissa", "valore_base": 1955 },
+      { "limite_inf": 15000, "limite_sup": 28000, "tipo_formula": "lineare", "valore_base": 1910, "coefficiente": 1190, "divisore": 13000 },
+      { "limite_inf": 28000, "limite_sup": 50000, "tipo_formula": "lineare", "valore_base": 0, "coefficiente": 1910, "divisore": 22000 },
+      { "limite_inf": 50000, "limite_sup": null, "tipo_formula": "fissa", "valore_base": 0 }
     ]
   },
-  "mansioni_per_categoria": {
-    "A": [
+  "livelli": {
+    "A1": {
+      "mansioni": [
       "Addetto/a alle pulizie e custodia",
       "Fattorino",
       "Operatore/trice generico ai servizi generali (cucina, guardaroba, mensa, sala)",
       "Operaio/a generico/a",
-      "Addetta/o alla cucina (A2)",
-      "Addetta/o sala e piani (A2)"
-    ],
-    "B": [
+      "Addetta/o alla cucina",
+      "Addetta/o sala e piani"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1297.65 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1322.44 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1372.03 } }
+      ]
+    },
+    "A2": {
+      "mansioni": [
+      "Addetto/a alle pulizie e custodia",
+      "Fattorino",
+      "Operatore/trice generico ai servizi generali (cucina, guardaroba, mensa, sala)",
+      "Operaio/a generico/a",
+      "Addetta/o alla cucina",
+      "Addetta/o sala e piani"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1336.59 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1362.12 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1413.20 } }
+      ]
+    },
+    "A3": {
+      "mansioni": [
+      "Addetto/a alle pulizie e custodia",
+      "Fattorino",
+      "Operatore/trice generico ai servizi generali (cucina, guardaroba, mensa, sala)",
+      "Operaio/a generico/a",
+      "Addetta/o alla cucina",
+      "Addetta/o sala e piani"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1375.51 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1401.79 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1454.36 } }
+      ]
+    },
+    "A4": {
+      "mansioni": [
+      "Addetto/a alle pulizie e custodia",
+      "Fattorino",
+      "Operatore/trice generico ai servizi generali (cucina, guardaroba, mensa, sala)",
+      "Operaio/a generico/a",
+      "Addetta/o alla cucina",
+      "Addetta/o sala e piani"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1440.38 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1467.90 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1522.95 } }
+      ]
+    },
+    "A5": {
+      "mansioni": [
+      "Addetto/a alle pulizie e custodia",
+      "Fattorino",
+      "Operatore/trice generico ai servizi generali (cucina, guardaroba, mensa, sala)",
+      "Operaio/a generico/a",
+      "Addetta/o alla cucina",
+      "Addetta/o sala e piani"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1505.29 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1534.05 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1591.57 } }
+      ]
+    },
+    "A6": {
+      "mansioni": [
+      "Addetto/a alle pulizie e custodia",
+      "Fattorino",
+      "Operatore/trice generico ai servizi generali (cucina, guardaroba, mensa, sala)",
+      "Operaio/a generico/a",
+      "Addetta/o alla cucina",
+      "Addetta/o sala e piani"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1570.16 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1600.16 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1660.16 } }
+      ]
+    },
+    "B1": {
+      "mansioni": [
       "Operatore/trice qualificato/a ai servizi generali, tecnici, amministrativi",
       "Operaio/a qualificato/a",
       "Operatore/trice generico/a di assistenza",
       "Collaboratore/trice scolastico",
       "Aiuto cuoca/o",
       "Addetta/o alla segreteria",
-      "Assistente domiciliare e dei servizi tutelari (non formato)",
-      "Operatrice/ore Socio Assistenziale (non formato)",
-      "Addetto all'assistenza di base (non formato)"
-    ],
-    "C": [
+      "Assistente domiciliare e dei servizi tutelarie",
+      "Operatrice/ore Socio Assistenziale",
+      "Addetto all'assistenza di base"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1375.51 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1401.79 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1454.36 } }
+      ]
+    },
+    "B2": {
+      "mansioni": [
+      "Operatore/trice qualificato/a ai servizi generali, tecnici, amministrativi",
+      "Operaio/a qualificato/a",
+      "Operatore/trice generico/a di assistenza",
+      "Collaboratore/trice scolastico",
+      "Aiuto cuoca/o",
+      "Addetta/o alla segreteria",
+      "Assistente domiciliare e dei servizi tutelarie",
+      "Operatrice/ore Socio Assistenziale",
+      "Addetto all'assistenza di base"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1440.38 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1467.90 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1522.95 } }
+      ]
+    },
+    "B3": {
+      "mansioni": [
+      "Operatore/trice qualificato/a ai servizi generali, tecnici, amministrativi",
+      "Operaio/a qualificato/a",
+      "Operatore/trice generico/a di assistenza",
+      "Collaboratore/trice scolastico",
+      "Aiuto cuoca/o",
+      "Addetta/o alla segreteria",
+      "Assistente domiciliare e dei servizi tutelarie",
+      "Operatrice/ore Socio Assistenziale",
+      "Addetto all'assistenza di base"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1505.29 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1534.05 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1591.57 } }
+      ]
+    },
+    "B4": {
+      "mansioni": [
+      "Operatore/trice qualificato/a ai servizi generali, tecnici, amministrativi",
+      "Operaio/a qualificato/a",
+      "Operatore/trice generico/a di assistenza",
+      "Collaboratore/trice scolastico",
+      "Aiuto cuoca/o",
+      "Addetta/o alla segreteria",
+      "Assistente domiciliare e dei servizi tutelarie",
+      "Operatrice/ore Socio Assistenziale",
+      "Addetto all'assistenza di base"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1570.16 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1600.16 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1660.16 } }
+      ]
+    },
+    "B5": {
+      "mansioni": [
+      "Operatore/trice qualificato/a ai servizi generali, tecnici, amministrativi",
+      "Operaio/a qualificato/a",
+      "Operatore/trice generico/a di assistenza",
+      "Collaboratore/trice scolastico",
+      "Aiuto cuoca/o",
+      "Addetta/o alla segreteria",
+      "Assistente domiciliare e dei servizi tutelarie",
+      "Operatrice/ore Socio Assistenziale",
+      "Addetto all'assistenza di base"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1635.04 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1666.28 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1728.76 } }
+      ]
+    },
+    "B6": {
+      "mansioni": [
+      "Operatore/trice qualificato/a ai servizi generali, tecnici, amministrativi",
+      "Operaio/a qualificato/a",
+      "Operatore/trice generico/a di assistenza",
+      "Collaboratore/trice scolastico",
+      "Aiuto cuoca/o",
+      "Addetta/o alla segreteria",
+      "Assistente domiciliare e dei servizi tutelarie",
+      "Operatrice/ore Socio Assistenziale",
+      "Addetto all'assistenza di base"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1725.88 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1758.86 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1824.81 } }
+      ]
+    },
+    "C1": {
+      "mansioni": [
       "Autista",
       "Cuoco/a",
       "Operaio/a specializzato/a",
@@ -81,9 +219,120 @@
       "Istruttore/trice",
       "Impiegata/o d'ordine",
       "Animatrice/ore senza titolo",
-      "Educatrice/tore senza titolo"
-    ],
-    "D": [
+      "Educatrice/tore senza titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1505.29 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1534.05 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1591.57 } }
+      ]
+    },
+    "C2": {
+      "mansioni": [
+      "Autista",
+      "Cuoco/a",
+      "Operaio/a specializzato/a",
+      "Coadiutore/trice amministrativo/a",
+      "Addetto/a alla reception in strutture ricettive",
+      "Operatore/trice socio sanitario",
+      "Operatore/trice qualificato ai servizi socio-sanitari-assistenziali-educativi",
+      "Operatore/trice sociale nei servizi di accoglienza",
+      "Animatore/trice",
+      "Istruttore/trice",
+      "Impiegata/o d'ordine",
+      "Animatrice/ore senza titolo",
+      "Educatrice/tore senza titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1570.16 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1600.16 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1660.16 } }
+      ]
+    },
+    "C3": {
+      "mansioni": [
+      "Autista",
+      "Cuoco/a",
+      "Operaio/a specializzato/a",
+      "Coadiutore/trice amministrativo/a",
+      "Addetto/a alla reception in strutture ricettive",
+      "Operatore/trice socio sanitario",
+      "Operatore/trice qualificato ai servizi socio-sanitari-assistenziali-educativi",
+      "Operatore/trice sociale nei servizi di accoglienza",
+      "Animatore/trice",
+      "Istruttore/trice",
+      "Impiegata/o d'ordine",
+      "Animatrice/ore senza titolo",
+      "Educatrice/tore senza titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1635.04 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1666.28 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1728.76 } }
+      ]
+    },
+    "C4": {
+      "mansioni": [
+      "Autista",
+      "Cuoco/a",
+      "Operaio/a specializzato/a",
+      "Coadiutore/trice amministrativo/a",
+      "Addetto/a alla reception in strutture ricettive",
+      "Operatore/trice socio sanitario",
+      "Operatore/trice qualificato ai servizi socio-sanitari-assistenziali-educativi",
+      "Operatore/trice sociale nei servizi di accoglienza",
+      "Animatore/trice",
+      "Istruttore/trice",
+      "Impiegata/o d'ordine",
+      "Animatrice/ore senza titolo",
+      "Educatrice/tore senza titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1725.88 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1758.86 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1824.81 } }
+      ]
+    },
+    "C5": {
+      "mansioni": [
+      "Autista",
+      "Cuoco/a",
+      "Operaio/a specializzato/a",
+      "Coadiutore/trice amministrativo/a",
+      "Addetto/a alla reception in strutture ricettive",
+      "Operatore/trice socio sanitario",
+      "Operatore/trice qualificato ai servizi socio-sanitari-assistenziali-educativi",
+      "Operatore/trice sociale nei servizi di accoglienza",
+      "Animatore/trice",
+      "Istruttore/trice",
+      "Impiegata/o d'ordine",
+      "Animatrice/ore senza titolo",
+      "Educatrice/tore senza titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1829.70 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1864.66 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1934.58 } }
+      ]
+    },
+    "C6": {
+      "mansioni": [
+      "Autista",
+      "Cuoco/a",
+      "Operaio/a specializzato/a",
+      "Coadiutore/trice amministrativo/a",
+      "Addetto/a alla reception in strutture ricettive",
+      "Operatore/trice socio sanitario",
+      "Operatore/trice qualificato ai servizi socio-sanitari-assistenziali-educativi",
+      "Operatore/trice sociale nei servizi di accoglienza",
+      "Animatore/trice",
+      "Istruttore/trice",
+      "Impiegata/o d'ordine",
+      "Animatrice/ore senza titolo",
+      "Educatrice/tore senza titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1946.49 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1983.68 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2058.06 } }
+      ]
+    },
+"D1": {
+      "mansioni": [
       "Infermiere/a",
       "Fisioterapista",
       "Logopedista",
@@ -97,9 +346,125 @@
       "Responsabile dei servizi tecnici",
       "Istruttore/trice specializzato/a",
       "Insegnante di scuola dell'infanzia e primaria",
-      "Animatore con titolo"
-    ],
-    "E": [
+      "Animatore con titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1725.88 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1758.86 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1824.81 } }
+      ]
+    },
+    "D2": {
+      "mansioni": [
+      "Infermiere/a",
+      "Fisioterapista",
+      "Logopedista",
+      "Assistente Sanitario/a",
+      "Assistente Sociale",
+      "Dottori/esse in tecniche psicologiche (sezione B)",
+      "Educatore/trice professionale",
+      "Operatore/trice legale",
+      "Mediatore/trice culturale",
+      "Assistente amministrativo/a",
+      "Responsabile dei servizi tecnici",
+      "Istruttore/trice specializzato/a",
+      "Insegnante di scuola dell'infanzia e primaria",
+      "Animatore con titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1829.70 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1864.66 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1934.58 } }
+      ]
+    },
+    "D3": {
+      "mansioni": [
+      "Infermiere/a",
+      "Fisioterapista",
+      "Logopedista",
+      "Assistente Sanitario/a",
+      "Assistente Sociale",
+      "Dottori/esse in tecniche psicologiche (sezione B)",
+      "Educatore/trice professionale",
+      "Operatore/trice legale",
+      "Mediatore/trice culturale",
+      "Assistente amministrativo/a",
+      "Responsabile dei servizi tecnici",
+      "Istruttore/trice specializzato/a",
+      "Insegnante di scuola dell'infanzia e primaria",
+      "Animatore con titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1946.49 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1983.68 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2058.06 } }
+      ]
+    },
+    "D4": {
+      "mansioni": [
+      "Infermiere/a",
+      "Fisioterapista",
+      "Logopedista",
+      "Assistente Sanitario/a",
+      "Assistente Sociale",
+      "Dottori/esse in tecniche psicologiche (sezione B)",
+      "Educatore/trice professionale",
+      "Operatore/trice legale",
+      "Mediatore/trice culturale",
+      "Assistente amministrativo/a",
+      "Responsabile dei servizi tecnici",
+      "Istruttore/trice specializzato/a",
+      "Insegnante di scuola dell'infanzia e primaria",
+      "Animatore con titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2063.26 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2102.68 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2181.53 } }
+      ]
+    },
+    "D5": {
+      "mansioni": [
+      "Infermiere/a",
+      "Fisioterapista",
+      "Logopedista",
+      "Assistente Sanitario/a",
+      "Assistente Sociale",
+      "Dottori/esse in tecniche psicologiche (sezione B)",
+      "Educatore/trice professionale",
+      "Operatore/trice legale",
+      "Mediatore/trice culturale",
+      "Assistente amministrativo/a",
+      "Responsabile dei servizi tecnici",
+      "Istruttore/trice specializzato/a",
+      "Insegnante di scuola dell'infanzia e primaria",
+      "Animatore con titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2180.06 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2221.71 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2305.02 } }
+      ]
+    },
+    "D6": {
+      "mansioni": [
+      "Infermiere/a",
+      "Fisioterapista",
+      "Logopedista",
+      "Assistente Sanitario/a",
+      "Assistente Sociale",
+      "Dottori/esse in tecniche psicologiche (sezione B)",
+      "Educatore/trice professionale",
+      "Operatore/trice legale",
+      "Mediatore/trice culturale",
+      "Assistente amministrativo/a",
+      "Responsabile dei servizi tecnici",
+      "Istruttore/trice specializzato/a",
+      "Insegnante di scuola dell'infanzia e primaria",
+      "Animatore con titolo"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2361.74 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2406.86 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2497.11 } }
+      ]
+    },
+    "E1": {
+      "mansioni": [
       "Coordinatore/trice dei rispettivi profili sanitari",
       "Coordinatore/trice di unità operative semplici",
       "Collaboratore/trice amministrativo/a",
@@ -108,50 +473,163 @@
       "Pedagogista",
       "Direttore/trice di corsi di formazione professionale",
       "Responsabile amministrativo/a",
-      "Direttore/trice di unità operative complesse di piccole dimensioni"
-    ],
-    "F": [
+      "Direttore/trice di unità operative complesse di piccole dimensioni"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1829.70 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1864.66 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1934.58 } }
+      ]
+    },
+    "E2": {
+      "mansioni": [
+      "Coordinatore/trice dei rispettivi profili sanitari",
+      "Coordinatore/trice di unità operative semplici",
+      "Collaboratore/trice amministrativo/a",
+      "Docente di scuola secondaria superiore",
+      "Psicologo/a (Sezione A)",
+      "Pedagogista",
+      "Direttore/trice di corsi di formazione professionale",
+      "Responsabile amministrativo/a",
+      "Direttore/trice di unità operative complesse di piccole dimensioni"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1946.49 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 1983.68 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2058.06 } }
+      ]
+    },
+    "E3": {
+      "mansioni": [
+      "Coordinatore/trice dei rispettivi profili sanitari",
+      "Coordinatore/trice di unità operative semplici",
+      "Collaboratore/trice amministrativo/a",
+      "Docente di scuola secondaria superiore",
+      "Psicologo/a (Sezione A)",
+      "Pedagogista",
+      "Direttore/trice di corsi di formazione professionale",
+      "Responsabile amministrativo/a",
+      "Direttore/trice di unità operative complesse di piccole dimensioni"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2063.26 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2102.68 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2181.53 } }
+      ]
+    },
+    "E4": {
+      "mansioni": [
+      "Coordinatore/trice dei rispettivi profili sanitari",
+      "Coordinatore/trice di unità operative semplici",
+      "Collaboratore/trice amministrativo/a",
+      "Docente di scuola secondaria superiore",
+      "Psicologo/a (Sezione A)",
+      "Pedagogista",
+      "Direttore/trice di corsi di formazione professionale",
+      "Responsabile amministrativo/a",
+      "Direttore/trice di unità operative complesse di piccole dimensioni"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2180.06 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2221.71 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2305.02 } }
+      ]
+    },
+    "E5": {
+      "mansioni": [
+      "Coordinatore/trice dei rispettivi profili sanitari",
+      "Coordinatore/trice di unità operative semplici",
+      "Collaboratore/trice amministrativo/a",
+      "Docente di scuola secondaria superiore",
+      "Psicologo/a (Sezione A)",
+      "Pedagogista",
+      "Direttore/trice di corsi di formazione professionale",
+      "Responsabile amministrativo/a",
+      "Direttore/trice di unità operative complesse di piccole dimensioni"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2361.74 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2406.86 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2497.11 } }
+      ]
+    },
+    "E6": {
+      "mansioni": [
+      "Coordinatore/trice dei rispettivi profili sanitari",
+      "Coordinatore/trice di unità operative semplici",
+      "Collaboratore/trice amministrativo/a",
+      "Docente di scuola secondaria superiore",
+      "Psicologo/a (Sezione A)",
+      "Pedagogista",
+      "Direttore/trice di corsi di formazione professionale",
+      "Responsabile amministrativo/a",
+      "Direttore/trice di unità operative complesse di piccole dimensioni"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2504.48 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2552.34 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2648.04 } }
+      ]
+    },
+    "F1": {
+      "mansioni": [
       "Responsabile di area",
       "Direttore/trice",
-      "Quadro con responsabilità direttiva"
-    ]
-  },
-  "retribuzioni_mensili_lorde": {
-    "A1": { "scatto1": 1297.65, "scatto2": 1322.44, "scatto3": 1372.03 },
-    "A2": { "scatto1": 1336.59, "scatto2": 1362.12, "scatto3": 1413.2 },
-    "A3": { "scatto1": 1375.51, "scatto2": 1401.79, "scatto3": 1454.36 },
-    "A4": { "scatto1": 1440.38, "scatto2": 1467.9, "scatto3": 1522.95 },
-    "A5": { "scatto1": 1505.29, "scatto2": 1534.05, "scatto3": 1591.57 },
-    "A6": { "scatto1": 1570.16, "scatto2": 1600.16, "scatto3": 1660.16 },
-    "B1": { "scatto1": 1375.51, "scatto2": 1401.79, "scatto3": 1454.36 },
-    "B2": { "scatto1": 1440.38, "scatto2": 1467.9, "scatto3": 1522.95 },
-    "B3": { "scatto1": 1505.29, "scatto2": 1534.05, "scatto3": 1591.57 },
-    "B4": { "scatto1": 1570.16, "scatto2": 1600.16, "scatto3": 1660.16 },
-    "B5": { "scatto1": 1635.04, "scatto2": 1666.28, "scatto3": 1728.76 },
-    "B6": { "scatto1": 1725.88, "scatto2": 1758.86, "scatto3": 1824.81 },
-    "C1": { "scatto1": 1505.29, "scatto2": 1534.05, "scatto3": 1591.57 },
-    "C2": { "scatto1": 1570.16, "scatto2": 1600.16, "scatto3": 1660.16 },
-    "C3": { "scatto1": 1635.04, "scatto2": 1666.28, "scatto3": 1728.76 },
-    "C4": { "scatto1": 1725.88, "scatto2": 1758.86, "scatto3": 1824.81 },
-    "C5": { "scatto1": 1829.7, "scatto2": 1864.66, "scatto3": 1934.58 },
-    "C6": { "scatto1": 1946.49, "scatto2": 1983.68, "scatto3": 2058.06 },
-    "D1": { "scatto1": 1725.88, "scatto2": 1758.86, "scatto3": 1824.81 },
-    "D2": { "scatto1": 1829.7, "scatto2": 1864.66, "scatto3": 1934.58 },
-    "D3": { "scatto1": 1946.49, "scatto2": 1983.68, "scatto3": 2058.06 },
-    "D4": { "scatto1": 2063.26, "scatto2": 2102.68, "scatto3": 2181.53 },
-    "D5": { "scatto1": 2180.06, "scatto2": 2221.71, "scatto3": 2305.02 },
-    "D6": { "scatto1": 2361.74, "scatto2": 2406.86, "scatto3": 2497.11 },
-    "E1": { "scatto1": 1829.7, "scatto2": 1864.66, "scatto3": 1934.58 },
-    "E2": { "scatto1": 1946.49, "scatto2": 1983.68, "scatto3": 2058.06 },
-    "E3": { "scatto1": 2063.26, "scatto2": 2102.68, "scatto3": 2181.53 },
-    "E4": { "scatto1": 2180.06, "scatto2": 2221.71, "scatto3": 2305.02 },
-    "E5": { "scatto1": 2361.74, "scatto2": 2406.86, "scatto3": 2497.11 },
-    "E6": { "scatto1": 2504.48, "scatto2": 2552.34, "scatto3": 2648.04 },
-    "F1": { "scatto1": 2063.26, "scatto2": 2102.68, "scatto3": 2181.53 },
-    "F2": { "scatto1": 2180.06, "scatto2": 2221.71, "scatto3": 2305.02 },
-    "F3": { "scatto1": 2361.74, "scatto2": 2406.86, "scatto3": 2497.11 },
-    "F4": { "scatto1": 2712.11, "scatto2": 2763.93, "scatto3": 2867.57 },
-    "F5": { "scatto1": 3010.57, "scatto2": 3068.09, "scatto3": 3183.13 },
-    "F6": { "scatto1": 3633.43, "scatto2": 3702.86, "scatto3": 3841.7 }
+      "Quadro con responsabilità direttiva"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2063.26 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2102.68 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2181.53 } }
+      ]
+    },
+    "F2": {
+      "mansioni": [
+      "Responsabile di area",
+      "Direttore/trice",
+      "Quadro con responsabilità direttiva"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2180.06 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2221.71 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2305.02 } }
+      ]
+    },
+    "F3": {
+      "mansioni": [
+      "Responsabile di area",
+      "Direttore/trice",
+      "Quadro con responsabilità direttiva"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2361.74 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2406.86 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2497.11 } }
+      ]
+    },
+    "F4": {
+      "mansioni": [
+      "Responsabile di area",
+      "Direttore/trice",
+      "Quadro con responsabilità direttiva"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2712.11 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2763.93 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 2867.57 } }
+      ]
+    },
+    "F5": {
+      "mansioni": [
+      "Responsabile di area",
+      "Direttore/trice",
+      "Quadro con responsabilità direttiva"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 3010.57 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 3068.09 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 3183.13 } }
+      ]
+    },
+    "F6": {
+      "mansioni": [
+      "Responsabile di area",
+      "Direttore/trice",
+      "Quadro con responsabilità direttiva"],
+      "cronologia_retributiva": [
+        { "valido_da": "2024-02-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 3633.43 } },
+        { "valido_da": "2024-12-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 3702.86 } },
+        { "valido_da": "2025-09-01", "mensilita_annue": 13, "componenti_stipendio": { "minimo_tabellare": 3841.70 } }
+      ]
+    }
   }
 }
